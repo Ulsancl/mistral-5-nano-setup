@@ -1,0 +1,13 @@
+<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Turbo · 104만 토큰 검증</title>
+<style>body{background:#f4f6f8;color:#18283b;font:16px/1.75 "Malgun Gothic",sans-serif;word-break:keep-all;margin:0}main{max-width:810px;margin:24px auto;padding:0 16px}header,section{padding:22px 28px;margin:16px 0;border-radius:14px;background:white}header{background:#111c29;color:white}b,a{color:#b33910}header b{color:#ffbb77}h1,h2,p{margin:6px 0}h1{font-size:26px}h2{font-size:20px}table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums}td,th{padding:9px 5px;border-bottom:1px solid #dfe5ed}th:first-child{text-align:left}td:last-child{color:#075e4f;font-weight:bold}small{color:#52647b}</style>
+<main><header><b>MISTRAL 5 NANO　/　TURBO　/　MAX</b><h1>기본 문맥 창을 1,048,576토큰으로 확대했습니다</h1>2026.12.20 · Radeon 8060S · 동일한 Uncensored 모델과 Q8 MTP</header>
+<section><h2>같은 작업에서 비교한 속도</h2><table><tr><th>항목</th><th>13만</th><th>104만</th></tr>
+<tr><th>짧은 요청 생성</th><td>62.06 토큰/초</td><td>62.23 토큰/초</td></tr><tr><th>90,264토큰 입력 처리</th><td>45.06 초</td><td>45.84 초</td></tr><tr><th>10개 요청 합계</th><td>81.27 초</td><td>82.02 초</td></tr>
+<tr><th>최대 전용 GPU 메모리</th><td>72.3 GiB</td><td>82.2 GiB</td></tr></table>
+<p>추론과 답변의 해시, 토큰 수, 종료 사유가 10쌍 모두 일치했습니다. 문서 질문은 두 모드 모두 4개 중 4개 정답입니다.</p>
+<small>엔진별 1회 측정입니다. 256토큰 속도 검사 6건과 문서 조회 4건을 합산했습니다. 모델 로딩은 제외했습니다. RAM 캐시 상한은 각각 8 GiB와 자동 14 GiB였습니다. 104만 모드의 메모리 최고치는 아래 장문 부하도 포함합니다.</small></section>
+<section><h2>합성 Python 소스 1,039,124토큰 검증</h2>
+<p>코드 앞·중간·끝의 설정값 세 개를 원래 순서와 역순으로 모두 정확히 찾았습니다. 첫 답변 완료까지 <b>15.7분</b>이 걸렸습니다. 후속 질문은 1,038,336토큰을 재사용해 <b>5.37초</b>에 마쳤습니다. 다른 짧은 질문으로 돌아온 뒤에도 정상 응답했습니다.</p>
+<p>메모리 여유가 줄어 일부 추가 캐시 저장이 생략됐습니다. 캐시가 남아 있지 않으면 입력을 다시 읽어야 합니다. 긴 문서를 처음 읽을 때는 시간이 걸립니다. 입력과 추론, 답변이 문맥 창을 공유합니다. 이번 검사는 긴 코드에서 설정값을 찾는 동작을 확인했으며, 실제 저장소 전체의 수정 정확도까지 평가하지는 않았습니다.</p>
+<p>서버 종료 후 일반 대화를 고르면 기존 131,072토큰으로 돌아갑니다.</p>
+<a href="비교결과.html">이전 13만 토큰 Plus와 Turbo 비교 기록</a></section></main></html>

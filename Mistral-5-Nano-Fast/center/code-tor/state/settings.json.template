@@ -1,0 +1,263 @@
+{
+  "security": {
+    "auth": {
+      "selectedType": "openai"
+    }
+  },
+  "model": {
+    "name": "m5-tor-high"
+  },
+  "modelProviders": {
+    "openai": [
+      {
+        "id": "m5-tor-high",
+        "name": "Mistral 5 Nano · Tor · HIGH",
+        "baseUrl": "http://127.0.0.1:18285/v1",
+        "envKey": "M5_LOCAL_KEY",
+        "generationConfig": {
+          "contextWindowSize": 1048576,
+          "toolResultContentFormat": "string",
+          "timeout": 21600000,
+          "streamIdleTimeoutMs": 21600000,
+          "maxRetries": 0,
+          "samplingParams": {
+            "temperature": 1,
+            "top_p": 1
+          },
+          "extra_body": {
+            "top_k": 0,
+            "min_p": 0.005,
+            "reasoning_effort": "high"
+          },
+          "modalities": {
+            "image": false
+          },
+          "splitToolMedia": true
+        }
+      }
+    ]
+  },
+  "general": {
+    "enableAutoUpdate": false
+  },
+  "telemetry": {
+    "enabled": false
+  },
+  "$version": 4,
+  "ui": {
+    "statusLine": {
+      "refreshInterval": 1,
+      "type": "command",
+      "command": "{{LOCALAPPDATA_JSON}}\\AtomicChat-Qwen4\\agent\\bin\\node.exe \"{{MODELS_ROOT_JSON}}\\Mistral-5-Nano-Fast\\center\\code-tor\\status.cjs\"",
+      "hideContextIndicator": true
+    },
+    "enableSpeculation": false,
+    "enableFollowupSuggestions": false
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "{{LOCALAPPDATA_JSON}}\\AtomicChat-Qwen4\\agent\\bin\\node.exe",
+            "args": [
+              "{{MODELS_ROOT_JSON}}\\Mistral-5-Nano-Fast\\center\\code-tor\\local-harness\\hook.mjs"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "{{LOCALAPPDATA_JSON}}\\AtomicChat-Qwen4\\agent\\bin\\node.exe",
+            "args": [
+              "{{MODELS_ROOT_JSON}}\\Mistral-5-Nano-Fast\\center\\code-tor\\local-harness\\hook.mjs"
+            ],
+            "timeout": 360
+          }
+        ]
+      }
+    ],
+    "UserPromptExpansion": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "{{LOCALAPPDATA_JSON}}\\AtomicChat-Qwen4\\agent\\bin\\node.exe",
+            "args": [
+              "{{MODELS_ROOT_JSON}}\\Mistral-5-Nano-Fast\\center\\code-tor\\local-harness\\hook.mjs"
+            ],
+            "timeout": 360
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "{{LOCALAPPDATA_JSON}}\\AtomicChat-Qwen4\\agent\\bin\\node.exe",
+            "args": [
+              "{{MODELS_ROOT_JSON}}\\Mistral-5-Nano-Fast\\center\\code-tor\\local-harness\\hook.mjs"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "{{LOCALAPPDATA_JSON}}\\AtomicChat-Qwen4\\agent\\bin\\node.exe",
+            "args": [
+              "{{MODELS_ROOT_JSON}}\\Mistral-5-Nano-Fast\\center\\code-tor\\local-harness\\hook.mjs"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "{{LOCALAPPDATA_JSON}}\\AtomicChat-Qwen4\\agent\\bin\\node.exe",
+            "args": [
+              "{{MODELS_ROOT_JSON}}\\Mistral-5-Nano-Fast\\center\\code-tor\\local-harness\\hook.mjs"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "{{LOCALAPPDATA_JSON}}\\AtomicChat-Qwen4\\agent\\bin\\node.exe",
+            "args": [
+              "{{MODELS_ROOT_JSON}}\\Mistral-5-Nano-Fast\\center\\code-tor\\local-harness\\hook.mjs"
+            ],
+            "timeout": 360
+          }
+        ]
+      }
+    ],
+    "StopFailure": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "{{LOCALAPPDATA_JSON}}\\AtomicChat-Qwen4\\agent\\bin\\node.exe",
+            "args": [
+              "{{MODELS_ROOT_JSON}}\\Mistral-5-Nano-Fast\\center\\code-tor\\local-harness\\hook.mjs"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "{{LOCALAPPDATA_JSON}}\\AtomicChat-Qwen4\\agent\\bin\\node.exe",
+            "args": [
+              "{{MODELS_ROOT_JSON}}\\Mistral-5-Nano-Fast\\center\\code-tor\\local-harness\\hook.mjs"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "{{LOCALAPPDATA_JSON}}\\AtomicChat-Qwen4\\agent\\bin\\node.exe",
+            "args": [
+              "{{MODELS_ROOT_JSON}}\\Mistral-5-Nano-Fast\\center\\code-tor\\local-harness\\hook.mjs"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "memory": {
+    "enableManagedAutoMemory": false,
+    "enableManagedAutoDream": false
+  },
+  "context": {
+    "autoCompactThreshold": 0.5
+  },
+  "mcpServers": {
+    "m5tor": {
+      "command": "{{MODELS_ROOT_JSON}}\\Mistral-5-Nano-Fast\\py\\python.exe",
+      "args": [
+        "-I",
+        "-B",
+        "-X",
+        "utf8",
+        "{{MODELS_ROOT_JSON}}\\Mistral-5-Nano-Fast\\center\\code-tor\\tor_tools.py"
+      ],
+      "alwaysLoadTools": true,
+      "timeout": 180000
+    }
+  },
+  "permissions": {
+    "deny": [
+      "run_shell_command",
+      "shell",
+      "web_fetch",
+      "web_search",
+      "task",
+      "agent",
+      "skill",
+      "tool_call",
+      "tool_search",
+      "notebook_edit",
+      "apply_patch",
+      "mcp__chrome_io__*",
+      "mcp__computer_io__*"
+    ]
+  },
+  "slashCommands": {
+    "disabled": [
+      "shell",
+      "terminal",
+      "extensions",
+      "auth",
+      "login",
+      "ide",
+      "update",
+      "install",
+      "init",
+      "agents",
+      "hooks",
+      "settings",
+      "model",
+      "sandbox",
+      "browser",
+      "mcp add",
+      "permissions",
+      "editor",
+      "vim"
+    ]
+  },
+  "tools": {
+    "enableInteractiveShell": false
+  }
+}

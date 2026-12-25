@@ -1,0 +1,5 @@
+*.gguf
+*.part*
+*.downloading
+*.merging
+logs/

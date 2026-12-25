@@ -1,0 +1,265 @@
+{
+  "security": {
+    "auth": {
+      "selectedType": "openai"
+    }
+  },
+  "model": {
+    "name": "m5-code-high"
+  },
+  "modelProviders": {
+    "openai": [
+      {
+        "id": "m5-code-high",
+        "name": "Mistral 5 Nano · HIGH",
+        "baseUrl": "http://127.0.0.1:18284/v1",
+        "envKey": "M5_LOCAL_KEY",
+        "generationConfig": {
+          "contextWindowSize": 1048576,
+          "toolResultContentFormat": "string",
+          "timeout": 21600000,
+          "streamIdleTimeoutMs": 21600000,
+          "maxRetries": 0,
+          "samplingParams": {
+            "temperature": 1,
+            "top_p": 1
+          },
+          "extra_body": {
+            "top_k": 0,
+            "min_p": 0.005,
+            "reasoning_effort": "high"
+          },
+          "modalities": {
+            "image": true
+          },
+          "splitToolMedia": true
+        }
+      }
+    ]
+  },
+  "general": {
+    "enableAutoUpdate": false
+  },
+  "telemetry": {
+    "enabled": false
+  },
+  "$version": 4,
+  "ui": {
+    "statusLine": {
+      "refreshInterval": 1,
+      "type": "command",
+      "command": "{{LOCALAPPDATA_JSON}}\\AtomicChat-Qwen4\\agent\\bin\\node.exe \"{{MODELS_ROOT_JSON}}\\Mistral-5-Nano-Fast\\center\\code\\status.cjs\"",
+      "hideContextIndicator": true
+    },
+    "enableSpeculation": false,
+    "enableFollowupSuggestions": false
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "{{LOCALAPPDATA_JSON}}\\AtomicChat-Qwen4\\agent\\bin\\node.exe",
+            "args": [
+              "{{MODELS_ROOT_JSON}}\\Mistral-5-Nano-Fast\\center\\code\\local-harness\\hook.mjs"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "{{LOCALAPPDATA_JSON}}\\AtomicChat-Qwen4\\agent\\bin\\node.exe",
+            "args": [
+              "{{MODELS_ROOT_JSON}}\\Mistral-5-Nano-Fast\\center\\code\\local-harness\\hook.mjs"
+            ],
+            "timeout": 360
+          }
+        ]
+      }
+    ],
+    "UserPromptExpansion": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "{{LOCALAPPDATA_JSON}}\\AtomicChat-Qwen4\\agent\\bin\\node.exe",
+            "args": [
+              "{{MODELS_ROOT_JSON}}\\Mistral-5-Nano-Fast\\center\\code\\local-harness\\hook.mjs"
+            ],
+            "timeout": 360
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "{{LOCALAPPDATA_JSON}}\\AtomicChat-Qwen4\\agent\\bin\\node.exe",
+            "args": [
+              "{{MODELS_ROOT_JSON}}\\Mistral-5-Nano-Fast\\center\\code\\local-harness\\hook.mjs"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "{{LOCALAPPDATA_JSON}}\\AtomicChat-Qwen4\\agent\\bin\\node.exe",
+            "args": [
+              "{{MODELS_ROOT_JSON}}\\Mistral-5-Nano-Fast\\center\\code\\local-harness\\hook.mjs"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "{{LOCALAPPDATA_JSON}}\\AtomicChat-Qwen4\\agent\\bin\\node.exe",
+            "args": [
+              "{{MODELS_ROOT_JSON}}\\Mistral-5-Nano-Fast\\center\\code\\local-harness\\hook.mjs"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "{{LOCALAPPDATA_JSON}}\\AtomicChat-Qwen4\\agent\\bin\\node.exe",
+            "args": [
+              "{{MODELS_ROOT_JSON}}\\Mistral-5-Nano-Fast\\center\\code\\local-harness\\hook.mjs"
+            ],
+            "timeout": 360
+          }
+        ]
+      }
+    ],
+    "StopFailure": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "{{LOCALAPPDATA_JSON}}\\AtomicChat-Qwen4\\agent\\bin\\node.exe",
+            "args": [
+              "{{MODELS_ROOT_JSON}}\\Mistral-5-Nano-Fast\\center\\code\\local-harness\\hook.mjs"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "{{LOCALAPPDATA_JSON}}\\AtomicChat-Qwen4\\agent\\bin\\node.exe",
+            "args": [
+              "{{MODELS_ROOT_JSON}}\\Mistral-5-Nano-Fast\\center\\code\\local-harness\\hook.mjs"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "{{LOCALAPPDATA_JSON}}\\AtomicChat-Qwen4\\agent\\bin\\node.exe",
+            "args": [
+              "{{MODELS_ROOT_JSON}}\\Mistral-5-Nano-Fast\\center\\code\\local-harness\\hook.mjs"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "memory": {
+    "enableManagedAutoMemory": false,
+    "enableManagedAutoDream": false
+  },
+  "context": {
+    "autoCompactThreshold": 0.5,
+    "clearContextOnIdle": {
+      "toolResultsTotalCharsThreshold": 1250000,
+      "toolResultsNumToKeep": 8,
+      "toolResultsThresholdMinutes": 60
+    }
+  },
+  "mcpServers": {
+    "m5window": {
+      "command": "{{MODELS_ROOT_JSON}}\\Mistral-5-Nano-Fast\\center\\code\\ui\\M5Window.exe",
+      "timeout": 105000,
+      "alwaysLoadTools": true,
+      "includeTools": [
+        "m5_ui"
+      ]
+    },
+    "m5checks": {
+      "command": "{{LOCALAPPDATA_JSON}}\\AtomicChat-Qwen4\\agent\\bin\\node.exe",
+      "args": [
+        "{{MODELS_ROOT_JSON}}\\Mistral-5-Nano-Fast\\center\\code\\local-harness\\check-server.mjs"
+      ],
+      "timeout": 40000,
+      "alwaysLoadTools": true,
+      "includeTools": [
+        "m5_check",
+        "m5_map",
+        "m5_impact",
+        "m5_html"
+      ]
+    },
+    "computer_io": {
+      "command": "{{LOCALAPPDATA_JSON}}\\AtomicChat-Qwen4\\agent\\bin\\node.exe",
+      "args": [
+        "{{MODELS_ROOT_JSON}}\\Mistral-5-Nano-Fast\\center\\code\\local-harness\\io-bridge.mjs",
+        "computer-io",
+        "{{CODEX_IO_ROOT_JSON}}"
+      ],
+      "timeout": 125000,
+      "alwaysLoadTools": true,
+      "includeTools": [
+        "js",
+        "js_reset",
+        "fill_form"
+      ]
+    },
+    "chrome_io": {
+      "command": "{{LOCALAPPDATA_JSON}}\\AtomicChat-Qwen4\\agent\\bin\\node.exe",
+      "args": [
+        "{{MODELS_ROOT_JSON}}\\Mistral-5-Nano-Fast\\center\\code\\local-harness\\io-bridge.mjs",
+        "chrome-io",
+        "{{CODEX_IO_ROOT_JSON}}"
+      ],
+      "timeout": 125000,
+      "alwaysLoadTools": true,
+      "includeTools": [
+        "js",
+        "js_reset",
+        "read_tables"
+      ]
+    }
+  }
+}
