@@ -1,4 +1,4 @@
-[CmdletBinding()]
+﻿[CmdletBinding()]
 param(
     [string]$ModelsRoot = (Join-Path ([Environment]::GetFolderPath("MyDocuments")) "ChatGPT\로컬 모델"),
     [string]$LocalAppDataRoot = $env:LOCALAPPDATA,
