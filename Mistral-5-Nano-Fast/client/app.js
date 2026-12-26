@@ -404,6 +404,20 @@ function repetitionWatch(j,fragment){
   // when it is actually inspected, with the exact same scan boundaries.
   j.pendingSuffix=(j.pendingSuffix||'')+fragment;
   j.scanN=(j.scanN||0)+fragment.length;
+  // Signal short exact loops only before visible output. Reject structural
+  // fragments to avoid flagging ordinary JSON, source or table separators.
+  j.shortScan=(j.shortScan||0)+fragment.length;
+  if(j.shortScan>=512){
+    j.shortScan=0;
+    const tail=((j.suffix||'').slice(-1024)+j.pendingSuffix.slice(-1024)).slice(-1024);
+    if(tail.length===1024&&!/[{}\[\]|\t]/.test(tail)&&/[가-힣a-zA-Z]/.test(tail)){
+      for(let n=8;n<=96;n++){
+        if(tail.slice(n)===tail.slice(0,-n)){
+          j.repeating=true;j.suffix='';j.pendingSuffix='';return;
+        }
+      }
+    }
+  }
   if(j.scanN<2048||(j.suffix?.length||0)+j.pendingSuffix.length<8192)return;
   j.suffix=((j.suffix||'')+j.pendingSuffix).slice(-32768);j.pendingSuffix='';
   j.scanN=0;

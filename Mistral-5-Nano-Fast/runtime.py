@@ -49,35 +49,55 @@ def free_port():
     with socket.socket() as s:
         s.bind(('127.0.0.1',0));return s.getsockname()[1]
 
-def visual(data):
-    for m in data.get('messages',[]):
-        if not isinstance(m,dict):continue
-        parts=m.get('content')
-        if isinstance(parts,list):
+def _media(data):
+    # Chat uses messages. Responses accepts a string or a list of input items.
+    # Never search strings or nested tool payloads for image references.
+    for field in ('messages', 'input'):
+        messages = data.get(field)
+        if not isinstance(messages, list):
+            continue
+        for message in messages:
+            if not isinstance(message, dict):
+                continue
+            parts = message.get('content')
+            if not isinstance(parts, list):
+                parts = [message]
             for part in parts:
-                if not isinstance(part,dict):continue
-                if part.get('type') in ('image','image_url','input_image','video','video_url','input_video'):return True
-    return bool(data.get('image_data'))
+                if isinstance(part, dict) and part.get('type') in (
+                    'image', 'image_url', 'input_image', 'video', 'video_url', 'input_video'
+                ):
+                    yield part
+
+
+def visual(data):
+    return bool(data.get('image_data')) or next(_media(data), None) is not None
+
 
 def native_images(data):
-    if data.get('image_data'):return False
-    found=False
-    for msg in data.get('messages',[]):
-        if not isinstance(msg,dict) or not isinstance(msg.get('content'),list):continue
-        for item in msg['content']:
-            if not isinstance(item,dict):continue
-            kind=item.get('type')
-            if kind in ('video','video_url','input_video'):return False
-            if kind in ('image_url','input_image'):
-                value=item.get('image_url','')
-                if isinstance(value,dict):value=value.get('url','')
-                if not isinstance(value,str) or not value.lower().startswith(('data:image/png;base64,','data:image/jpeg;base64,','data:image/jpg;base64,','data:image/webp;base64,')):return False
-                found=True
-            if kind=='image':
-                src=item.get('source') or {}
-                if not isinstance(src,dict) or src.get('type')!='base64' or src.get('media_type') not in ('image/jpeg','image/png','image/webp'):return False
-                found=True
+    if data.get('image_data'):
+        return False
+    found = False
+    for item in _media(data):
+        kind = item['type']
+        if kind in ('image_url', 'input_image'):
+            value = item.get('image_url')
+            if isinstance(value, dict):
+                value = value.get('url')
+            if not isinstance(value, str) or not value.lower().startswith((
+                'data:image/png;base64,', 'data:image/jpeg;base64,',
+                'data:image/jpg;base64,', 'data:image/webp;base64,'
+            )):
+                return False
+        elif kind == 'image':
+            src = item.get('source')
+            if (not isinstance(src, dict) or src.get('type') != 'base64'
+                    or src.get('media_type') not in ('image/jpeg', 'image/png', 'image/webp')):
+                return False
+        else:
+            return False
+        found = True
     return found
+
 
 class Engine:
     def __init__(self,slots=1,cache_mib=8192,base=False,context=CTX,plus=False):
