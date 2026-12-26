@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Nano · 대화 파일 찾기</title>
+  <link rel="icon" type="image/svg+xml" href="nano-chat.svg">
+  <link rel="stylesheet" href="explore.css">
+  <link rel="stylesheet" href="chat-finder.css">
+  <script defer src="chat-index.js"></script>
+  <script defer src="chat-finder.js"></script>
+  <script defer src="explore.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap head">
+      <div class="names"><img src="nano-chat.svg" width="34" height="34" alt="">Nano <span>로컬 뷰어</span></div>
+      <a id="plan" href="../../Plan.html" hidden>← 설치 계획</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro" id="drop">
+      <div>
+        <div class="eyebrow">MISTRAL 5 NANO &nbsp; / &nbsp; 읽기 전용</div>
+        <h1>대화 파일 찾기</h1>
+        <p>로컬 작업실에서 내보낸 JSON 파일을 골라 주세요. 여러 대화의 제목과 메시지, 첨부 파일명을 한 번에 검색할 수 있습니다.</p>
+        <div class="buttons">
+          <button class="primary" type="button" id="load">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 18V5h6l3 3h9v4M3 18l3-7h16l-3 8H3Z"/></svg>대화 파일 열기
+          </button>
+          <button id="demo" type="button">예시로 둘러보기</button>
+        </div>
+        <input id="json" type="file" accept=".json,application/json" multiple hidden>
+        <div class="limits">여기에 파일을 놓아도 됩니다. nano-local-v1 · 합계 100 MiB</div>
+      </div>
+      <img class="art" src="explore.svg" alt="" width="408" height="238">
+    </div>
+    <div id="notice" role="status"></div>
+    <div class="toolbar">
+      <h2>열린 대화 <span id="num">0</span></h2>
+      <div class="buttons">
+        <button id="search" type="button" title="Ctrl + Shift + F" disabled>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7M7 10h6M10 7v6"/></svg>대화 검색
+          <kbd>Ctrl ⇧ F</kbd>
+        </button>
+        <button id="reset" type="button" disabled>모두 닫기</button>
+      </div>
+    </div>
+    <div class="start" id="start">
+      <h3>파일은 이 탭에서만 읽습니다</h3>
+      <p>첨부 본문과 사진, 초안은 표시하지 않습니다. 원본 파일은 변경되지 않습니다.</p>
+    </div>
+    <div id="collection" hidden>
+      <aside aria-label="열린 대화 목록"><div id="rail"></div></aside>
+      <section id="reader" aria-labelledby="title">
+        <div class="bar">
+          <h3 id="title" tabindex="-1"></h3>
+          <span id="amount"></span>
+        </div>
+        <div id="messages" tabindex="0" role="region" aria-label="메시지 본문"></div>
+        <div class="pages" id="pages">
+          <button id="previous" type="button">이전</button>
+          <span id="position"></span>
+          <button id="next" type="button">다음</button>
+        </div>
+      </section>
+    </div>
+    <footer>
+      <p>이 탭을 새로 고치면 대화 목록이 비워집니다. 기기에서 대화 검색을 열려면 <b>Ctrl + Shift + F</b>를 누르세요.</p>
+      <p>메시지는 원문으로 표시합니다. 긴 메시지와 첨부 목록은 구간을 나누어 표시합니다.</p>
+    </footer>
+  </main>
+</body>
+</html>

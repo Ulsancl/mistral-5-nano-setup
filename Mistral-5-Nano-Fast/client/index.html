@@ -5,7 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
   <title>Nano · 로컬 작업실</title>
-  <link rel="icon" href="data:,"><link rel="stylesheet" href="/app.css">
+  <link rel="icon" href="/nano-chat.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/app.css">
+  <link rel="stylesheet" href="/chat-finder.css">
+  <script defer src="/chat-index.js"></script>
+  <script defer src="/chat-finder.js"></script>
   <script defer src="/wire.js"></script>
   <script defer src="/forms.js"></script>
   <script defer src="/compare.js"></script>
@@ -32,7 +36,7 @@
   <div class="brand"><span class="mark"><i></i><i></i><i></i><i></i></span><strong>Nano</strong><span class="local">LOCAL</span></div>
   <button id="new"><svg><use href="#add"/></svg>새 대화 <kbd>Ctrl K</kbd></button>
   <div class="sidelabel">이번 세션</div>
-  <div id="chats" aria-label="대화 목록"></div>
+  <div id="chats" role="group" aria-label="대화 목록"></div>
   <div id="fileRail" hidden>
     <div class="sidelabel">열린 자료 · 다시 검색</div>
     <div id="fileList"></div>
@@ -50,6 +54,9 @@
   <div class="model"><strong>Mistral 5 Nano</strong><span>95B &nbsp;·&nbsp; Uncensored</span></div>
   <div class="toptools">
     <button type="button" id="status" data-state="loading"><i></i><span id="statusText">모델 준비 중</span></button>
+    <button type="button" class="icon" id="findChat" title="대화 검색 (Ctrl + Shift + F)" aria-label="대화 검색">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17.5 10a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0ZM15.5 15.5 22 22M7 10h6M10 7v6"/></svg>
+    </button>
     <button class="icon" id="preferences" aria-label="설정"><svg><use href="#settings"/></svg></button>
   </div>
  </header>
@@ -64,7 +71,7 @@
       <button id="findcode"><svg><use href="#code"/></svg><b>코드 살펴보기</b><span>함수 이름이나 줄 범위로 선택</span></button>
     </div>
   </div>
-  <div class="page" id="transcript" aria-label="대화"></div>
+  <div class="page" id="transcript" role="region" aria-label="대화"></div>
  </section>
  <div class="foot page">
    <div role="alert" id="warn" hidden></div>

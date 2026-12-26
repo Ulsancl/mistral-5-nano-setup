@@ -9,6 +9,10 @@ from code_inspect import examine
 
 MAX_BODY=100*1024*1024
 ASSETS={'/':('index.html','text/html; charset=utf-8'),'/app.css':('app.css','text/css; charset=utf-8'),
+        '/chat-index.js':('chat-index.js','text/javascript; charset=utf-8'),
+        '/chat-finder.js':('chat-finder.js','text/javascript; charset=utf-8'),
+        '/chat-finder.css':('chat-finder.css','text/css; charset=utf-8'),
+        '/nano-chat.svg':('nano-chat.svg','image/svg+xml'),
         '/app.js':('app.js','text/javascript; charset=utf-8'),
         '/compare.js':('compare.js','text/javascript; charset=utf-8'),
         '/wire.js':('wire.js','text/javascript; charset=utf-8'),

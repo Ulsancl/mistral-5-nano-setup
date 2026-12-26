@@ -87,11 +87,13 @@ function newChat(){
   const c={id:crypto.randomUUID(),name:'새 대화',messages:[],pending:[],draft:'',effort:'max',err:'',busy:false,job:null};
   chats.unshift(c);select(c);return c;
 }
-function select(c){
+let searchPin=null,scrollRevision=0;
+function select(c,follow=true){
+  searchPin=null;
   if(current)current.draft=$('question').value;
   current=c;$('question').value=c.draft;$('effort').value=c.effort;
   if(mobile())document.body.classList.remove('fold');
-  draw();resize();$('question').focus();
+  draw(follow);resize();if(follow)$('question').focus();
 }
 function removeChat(c){
   if(c.busy)return toast('응답을 먼저 중지하세요.');
@@ -116,7 +118,7 @@ function resize(){
   $('extract').hidden=!q.value.includes('\n')&&q.value.length<512;
 }
 function bottom(){const s=$('scroll');s.scrollTop=s.scrollHeight}
-function sticky(){const s=$('scroll');return s.scrollHeight-s.scrollTop-s.clientHeight<135}
+function sticky(){if(searchPin)return false;const s=$('scroll');return s.scrollHeight-s.scrollTop-s.clientHeight<135}
 let activeTemplateText=null,templateRevision=0;
 function templateValue(){
   return activeTemplateText??$('formBody').value;
@@ -338,12 +340,20 @@ function drawMessage(m,i){
   $('transcript').append(box);
 }
 function draw(follow=true){
+  const revision=++scrollRevision;
+  const keepFocus=!!searchPin&&document.activeElement?.classList.contains('nf-target');
+  NanoFinder.clearMark();
+  if(follow)searchPin=null;
   trimBubbles();sidebar();$('transcript').replaceChildren();
   $('intro').hidden=!!current.messages.length;current.messages.forEach(drawMessage);
   $('send').classList.toggle('busy',current.busy);
   $('send').title=current.busy?'생성 중지':'전송';$('send').setAttribute('aria-label',$('send').title);
   $('active').hidden=!current.busy;
   resetError(current.err);showPending();tick();
+  if(searchPin){
+    if(current.messages[searchPin.index]!==searchPin.message)searchPin=null;
+    else if(keepFocus)focusSearchHit(searchPin);
+  }
   if(follow){
     const c=current;
     bottom();
@@ -351,9 +361,9 @@ function draw(follow=true){
     // deliberate scroll back during generation.
     const initial=$('scroll').scrollTop;
     requestAnimationFrame(()=>{
-      if(c!==current||$('scroll').scrollTop<initial-8)return;
+      if(revision!==scrollRevision||c!==current||$('scroll').scrollTop<initial-8)return;
       bottom();
-      requestAnimationFrame(()=>{if(current===c&&sticky())bottom()});
+      requestAnimationFrame(()=>{if(revision===scrollRevision&&current===c&&sticky())bottom()});
     });
   }
 }
@@ -730,6 +740,21 @@ $('resetOptions').onclick=()=>{
 };
 $('status').onclick=$('preferences').onclick=showOptions;
 for(const b of document.querySelectorAll('button[data-close]'))b.onclick=()=>b.closest('dialog').close();
+function focusSearchHit(hit){
+  const article=$('transcript').children[hit.index];
+  if(!article)return;
+  article.setAttribute('aria-label','검색 결과 · '+NanoIndex.filters[hit.role]+' · '+fmt(hit.index+1));
+  NanoFinder.focusHit(article,hit,$('scroll'));
+}
+NanoFinder.mount($('findChat'),()=>chats,hit=>{
+  if(!hit.message){select(hit.chat);return}
+  select(hit.chat,false);
+  searchPin=hit;
+  focusSearchHit(hit);
+});
+$('question').addEventListener('focus',()=>{
+  if(searchPin){searchPin=null;NanoFinder.clearMark()}
+});
 $('new').onclick=newChat;
 $('toggle').onclick=()=>document.body.classList.toggle('fold');
 document.querySelector('main').addEventListener('click',e=>{

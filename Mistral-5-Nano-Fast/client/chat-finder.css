@@ -1,0 +1,120 @@
+/* Shared by the local chat window and the read-only export viewer. */
+.nano-find {
+  --nf-warm: #fff0db; --nf-brown: #853912; --nf-focus: #08705f;
+  box-sizing: border-box; width: min(660px, 95vw); max-width: none;
+  max-height: min(790px, 94vh); max-height: min(790px, 94dvh);
+  padding: 22px 24px; border: 1px solid var(--edge); border-radius: 20px;
+  color: var(--ink); background: var(--panel); box-shadow: 0 18px 74px #10253135;
+  font: 15px/1.55 'Malgun Gothic', 'Noto Sans KR', system-ui, sans-serif;
+  overflow: auto; overscroll-behavior: contain; word-break: keep-all; overflow-wrap: anywhere;
+}
+.nano-find[open] { display: flex; flex-direction: column; gap: 13px }
+.nano-find::backdrop { background: #10212dd0 }
+.nano-find * { box-sizing: border-box; min-width: 0 }
+.nano-find [hidden] { display: none !important }
+.nano-find :is(h2, p, ol) { padding: 0; margin: 0 }
+.nano-find h2 { color: var(--ink); font-size: 21px; font-weight: 750; letter-spacing: -.035em }
+.nano-find button, #findChat {
+  color: inherit; font: inherit; background: none; border: 0; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 9px; margin: 0; min-height: 38px; padding: 6px 12px;
+}
+.nano-find button { transition: none; font-weight: 640; font-size: 14px; line-height: 1.45 }
+.nano-find button:hover { background: var(--wash) }
+.nano-find button:disabled { opacity: .55; cursor: default }
+.nano-find :focus-visible, #findChat:focus-visible { outline: 3px solid var(--nf-focus, #e99041); outline-offset: 1px }
+.nf-head, .nf-input, .nf-controls, .nf-info, .nf-pages {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex: none;
+}
+.nano-find .nf-close, .nf-clear { color: var(--dim) }
+.nano-find svg {
+  width: 21px; height: 21px; flex: none; fill: none; stroke: currentColor;
+  stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
+.nf-input {
+  border: 1px solid var(--edge); background: var(--paper); border-radius: 13px;
+  padding: 5px 7px 5px 14px; color: var(--dim);
+}
+.nf-input:focus-within { border-color: var(--nf-focus); box-shadow: 0 0 0 2px var(--nf-focus) }
+.nano-find .nf-input input {
+  padding: 5px 0; flex: 1; width: 100%; min-height: 38px; margin: 0;
+  outline: none; border: 0; background: transparent; color: var(--ink); font: inherit; font-size: 16px;
+}
+.nano-find input::placeholder { color: var(--dim); opacity: 1 }
+.nf-controls { gap: 4px; justify-content: start; flex-wrap: wrap }
+.nf-controls button[aria-pressed=true] { background: var(--nf-warm); color: var(--nf-brown); font-weight: 750 }
+.nf-status { font-size: 13px; font-weight: 600; color: var(--dim) }
+.nf-empty {
+  flex: none; min-height: 200px; display: grid; justify-items: center; align-content: center;
+  gap: 6px; padding: 20px; text-align: center; background: var(--wash); border-radius: 14px;
+}
+.nf-empty svg { width: 35px; height: 35px; stroke-width: 1.4; margin-bottom: 8px; color: var(--nf-focus) }
+.nf-empty p { max-width: 370px; font-size: 14px; color: var(--dim) }
+.nf-results {
+  border-top: 1px solid var(--edge); list-style: none; overflow: auto;
+  max-height: 51vh; max-height: 51dvh; min-height: 98px; overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.nf-results li { padding: 3px 0; border-bottom: 1px solid var(--edge) }
+.nf-results button {
+  display: grid; grid-template-columns: minmax(0,1fr); justify-items: stretch; gap: 7px;
+  color: var(--ink); background: transparent; text-align: left; width: 100%; padding: 13px;
+}
+.nf-results button:focus-visible { outline-offset: -3px; background: var(--wash) }
+.nf-info { font-size: 13px; line-height: 1.5 }
+.nf-chat { color: var(--dim); overflow: hidden; white-space: nowrap; text-overflow: ellipsis }
+.nf-role { color: var(--green); flex: none; font-size: 12px; font-weight: 720 }
+.nf-text { font-size: 15px; font-weight: 440; line-height: 1.6; overflow-wrap: anywhere; word-break: normal }
+.nf-text mark, .xr-body mark {
+  background: #ffdda2; color: #5c2604; border-radius: 4px; font-weight: 700;
+  padding: 0 2px; box-decoration-break: clone;
+}
+.nf-pages { font-size: 14px; color: var(--dim) }
+.nf-pages button { border: 1px solid var(--edge); color: var(--ink) }
+.nf-target { outline: 3px solid var(--green); outline-offset: 4px; border-radius: 14px }
+.msg.nf-target { content-visibility: visible; scroll-margin: 12px }
+::highlight(nano-match) { color: #451d00; background-color: #ffcd76 }
+header #findChat { width: 38px; height: 38px; padding: 0; color: var(--ink); flex-shrink: 0 }
+header #findChat:hover { background: var(--wash) }
+@media (max-width: 490px) {
+  .nano-find[open] { padding: 14px; gap: 10px; border-radius: 16px }
+  .nf-controls { gap: 2px }
+  .nf-controls button { padding-inline: 9px; flex: auto; font-size: 13px }
+  .nf-input { gap: 8px; padding-left: 9px }
+  .nano-find .nf-clear { padding-inline: 5px; flex-shrink: 0; font-size: 13px }
+  .nano-find .nf-input input::placeholder { font-size: 13px }
+  .nf-results button { padding: 11px 8px }
+  .nf-text { font-size: 14px }
+  .nf-empty { padding: 15px }
+  header:has(#findChat) { gap: 6px; padding-inline: 8px }
+  .toptools:has(#findChat) { gap: 1px }
+}
+@media (max-width: 400px) {
+  header:has(#findChat) #status { min-height: 30px; padding-inline: 7px; gap: 4px }
+  header:has(#findChat) .model strong { white-space: normal }
+  header:has(#findChat) .model { min-width: 0 }
+}
+@media (max-width: 335px) {
+  header:has(#findChat) { gap: 3px; padding-inline: 5px }
+  header:has(#findChat) #status { white-space: normal; line-height: 1.25; text-align: center; max-width: 74px }
+  header:has(#findChat) #status i { display: none }
+  header:has(#findChat) .model strong { font-size: 12px }
+}
+@media (max-width: 350px) {
+  .nf-controls button { font-size: 12px; padding-inline: 5px }
+  .nano-find[open] { padding: 12px }
+  .nf-input svg { display: none }
+}
+@media (max-height: 490px) {
+  .nano-find[open] { padding-block: 9px; gap: 5px }
+  .nano-find .nf-head, .nano-find .nf-controls button, .nano-find .nf-close { min-height: 30px }
+  .nano-find h2 { font-size: 18px }
+  .nf-empty { min-height: 125px }
+}
+@media (prefers-color-scheme: dark) {
+  .nano-find { --nf-warm: #5e361e; --nf-brown: #ffd098; --nf-focus: #8adecd }
+}
+@media (forced-colors: active) {
+  .nf-controls button[aria-pressed=true] { outline: 2px solid Highlight; text-decoration: underline }
+  .nf-text mark { outline: 1px solid CanvasText }
+}

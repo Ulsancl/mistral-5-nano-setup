@@ -4,6 +4,10 @@
 
 ![미스트랄 제어센터](center-src/Layout-0.png)
 
+## 열린 대화와 저장된 JSON 검색
+
+로컬 작업실에서 **대화 검색** 또는 `Ctrl+Shift+F`로 현재 탭에 열린 대화 사이를 이동합니다. 저장한 대화는 [읽기 전용 뷰어](Mistral-5-Nano-Fast/client/Explore.html)를 `client` 폴더와 함께 내려받아 로컬에서 여세요. 여러 파일을 한 번에 검색할 수 있습니다. 모델과 서버는 필요하지 않습니다. 제목과 메시지, 질문에 붙인 파일명만 검색합니다. [사용 안내](Mistral-5-Nano-Fast/사용안내.md)에 단축키와 검색 범위를 정리했습니다.
+
 ## 설치 전에 전송량 확인하기
 
 [Plan.html](Plan.html)을 **저장소의 `plan/` 폴더와 함께** 내려받고 브라우저에서 여세요. 서버나 별도 패키지 없이 작동합니다. v1.0.0 기준 새 설치는 릴리스 파일 35개, 약 **56.07 GiB**를 받습니다. Qwen4와 공유하는 도구는 각 설치 표식이 있으면 건너뜁니다.
@@ -41,7 +45,7 @@
 
 ```powershell
 node plan/build.cjs --check
-node --test tests/plan.test.cjs
+node --test tests/plan.test.cjs tests/chat-index.test.cjs
 powershell -NoProfile -File .\tests\measure.ps1
 ```
 
