@@ -246,14 +246,14 @@ const NanoFinder = (() => {
       if (target.classList.contains('msg')) target.removeAttribute('aria-label')
     })
   }
-  function focusHit(target, hit, scroll) {
+  function focusHit(target, hit, scroll, matchRoot) {
     clearMark()
     if (!target) return
     target.classList.add('nf-target')
     target.tabIndex = -1
     target.focus({ preventScroll: true })
     target.scrollIntoView({ block: 'center', inline: 'nearest' })
-    const body = target.querySelector('.bubble, .xr-body')
+    const body = matchRoot || target.querySelector('.bubble, .xr-body')
     if (!body) return
     const needle = hit.match
     const cursor = document.createTreeWalker(body, NodeFilter.SHOW_TEXT)

@@ -117,8 +117,11 @@
     $('previous').disabled = !page
     $('next').disabled = start + pageSize >= total
     $('position').textContent = fmt(page + 1) + ' / ' + fmt(Math.ceil(total / pageSize))
-    if (hit?.message) NanoFinder.focusHit(reader.children[hit.index - start], hit, reader)
-    else if (move) {
+    if (hit?.message) {
+      const article = reader.children[hit.index - start]
+      const label = hit.file && article.querySelectorAll('.xr-file')[hit.message.attach.indexOf(hit.file) % batchSize]
+      NanoFinder.focusHit(article, hit, reader, label)
+    } else if (move) {
       $('title').focus({ preventScroll: true })
       $('reader').scrollIntoView({ block: 'nearest' })
     }
