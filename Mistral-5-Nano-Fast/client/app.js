@@ -300,11 +300,13 @@ function drawMessage(m,i){
       d.append(node('summary','','답변 양식 · '+fmt(m.form.fields.length)+'칸'+(m.form.native?' · JSON 구조 고정':'')),
                node('pre','',LocalForms.note+'\n\n'+m.form.body));b.append(d);
     }
+    // Keep one filename label per attachment, in order, independent of the form summary.
     for(const f of m.attach||[]){
       if(f.mode==='photo'){
-        const img=node('img');img.src=f.url;img.alt=f.name;b.append(img);
+        const img=node('img'),label=node('small','xr-file',f.name);
+        img.src=f.url;img.alt=f.name;label.setAttribute('aria-hidden','true');b.append(img,label);
       }else{
-        const details=node('details'),summary=node('summary','',f.name+' · '+fmt(f.rows)+'행'+(f.mode==='full'?' · 전체':f.mode==='stats'?' · 열 집계':f.mode==='keyed'?' · 열 조회':' · 발췌'));
+        const details=node('details'),summary=node('summary','xr-file',f.name+' · '+fmt(f.rows)+'행'+(f.mode==='full'?' · 전체':f.mode==='stats'?' · 열 집계':f.mode==='keyed'?' · 열 조회':' · 발췌'));
         details.append(summary);details.addEventListener('toggle',()=>{
           if(details.open&&details.children.length===1)details.append(node('pre','',f.text));
         });b.append(details);
@@ -744,7 +746,8 @@ function focusSearchHit(hit){
   const article=$('transcript').children[hit.index];
   if(!article)return;
   article.setAttribute('aria-label','검색 결과 · '+NanoIndex.filters[hit.role]+' · '+fmt(hit.index+1));
-  NanoFinder.focusHit(article,hit,$('scroll'));
+  const label=hit.file&&article.querySelectorAll('.bubble .xr-file')[hit.message.attach.indexOf(hit.file)];
+  NanoFinder.focusHit(article,hit,$('scroll'),label);
 }
 NanoFinder.mount($('findChat'),()=>chats,hit=>{
   if(!hit.message){select(hit.chat);return}
