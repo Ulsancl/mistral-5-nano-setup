@@ -61,7 +61,21 @@ class Handler(web.Handler):
     def body(self):
         obj=super().body()
         if isinstance(obj,dict) and self.path.split('?')[0] in ('/v1/chat/completions','/chat/completions','/v1/chat/completions/input_tokens','/lab/chat-refs','/lab/count-refs'):
-            if obj.get('model')=='m5-code-high':
+            if obj.get('model')=='m5-code-budget':
+                # Explicit batch/evaluation alias. The uncapped high alias below is unchanged.
+                if self.server.engine.profile!='turbolong':
+                    raise ValueError('예산 프로필은 긴 문서 Turbo에서만 사용할 수 있습니다.')
+                cap=obj.get('max_tokens')
+                budget=obj.get('reasoning_budget_tokens')
+                effort=obj.get('reasoning_effort','high')
+                if (type(cap) is not int or type(budget) is not int or
+                        not 0 <= budget < cap <= self.server.engine.context or
+                        effort not in ('low','high','max') or any(k in obj for k in
+                         ('max_completion_tokens','reasoning','thinking','enable_thinking','chat_template_kwargs'))):
+                    raise ValueError('추론 예산은 0 이상이고 전체 출력 한도보다 작아야 합니다. 추론 강도는 low, high, max 중 하나를 사용하세요.')
+                obj.update(model='mistral-5-nano-local',reasoning_effort=effort)
+                self.terminal=True
+            elif obj.get('model')=='m5-code-high':
                 if self.server.engine.profile!='turbolong':
                     raise ValueError('터미널은 긴 문서 Turbo로 실행하세요.')
                 obj.update(model='mistral-5-nano-local',reasoning_effort='high')
@@ -78,16 +92,12 @@ class Handler(web.Handler):
             print('M5 Code',self.server.engine.context,obj.get('reasoning_effort'),'tools',len(obj.get('tools') or []),'results',sum(1 for m in obj.get('messages',[]) if m.get('role')=='tool'),'limit',obj.get('max_tokens'),flush=True)
         engine=self.server.engine
         normal=engine.profile=='turbolong' and getattr(engine,'role','normal')=='normal'
-        generate=path in ('/v1/chat/completions','/chat/completions','/v1/completions','/v1/messages','/completion')
-        if not normal or not generate or mode!='fast' or not isinstance(obj,dict):
+        if not normal or path not in web.GENERATION_PATHS or not isinstance(obj,dict):
             return super().proxy(path,obj,mode,sources)
         terminal=bool(getattr(self,'terminal',False))
         webchat=self.headers.get('X-Nano-Local')=='1'
         primary=(terminal or webchat) and self.headers.get('X-M5-Work-Class')!='secondary'
-        # Known interactive streams never use a TCP half-close. Other clients
-        # (notably generic integrations) retain normal HTTP socket semantics.
-        opt_in=terminal and self.headers.get('X-M5-Cancel-Stream')=='1'
-        client=self.connection if (opt_in or webchat) and obj.get('stream') is True else None
+        client=self.connection if self.watch_stream(path,obj) else None
         try:
             with engine.generation_queue.enter(primary,client) as delay:
                 if delay>.01:

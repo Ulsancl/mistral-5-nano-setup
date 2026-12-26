@@ -15,8 +15,9 @@ ASSETS={'/':('index.html','text/html; charset=utf-8'),'/app.css':('app.css','tex
         '/review.js':('review.js','text/javascript; charset=utf-8'),
         '/forms.js':('forms.js','text/javascript; charset=utf-8')}
 COUNT='/v1/chat/completions/input_tokens'
-GENERATE={'/v1/chat/completions','/v1/completions','/completion','/v1/messages','/chat/completions',COUNT,
-          '/v1/responses','/v1/responses/input_tokens'}
+GENERATION_PATHS={'/v1/chat/completions','/v1/completions','/completion','/v1/messages',
+                  '/chat/completions','/v1/responses'}
+GENERATE=GENERATION_PATHS | {COUNT,'/v1/responses/input_tokens'}
 OTHER={'/tokenize','/detokenize','/apply-template','/v1/messages/count_tokens'}
 class Links:
     """One in-flight request per connection. Nothing is replayed after a failed generation."""
@@ -219,6 +220,14 @@ class Handler(http.server.BaseHTTPRequestHandler):
         except (BrokenPipeError,ConnectionResetError):self.close_connection=True
         except (ValueError,TypeError,KeyError,UnicodeError) as ex:self.error(400,str(ex))
         except (OSError,RuntimeError) as ex:self.error(503,str(ex))
+    def watch_stream(self, path, obj):
+        # Only known streaming clients opt in. A generic HTTP half-close is valid.
+        if path not in GENERATION_PATHS or not obj or obj.get('stream') is not True:
+            return False
+        local = (self.headers.get('X-Nano-Local') == '1' and
+                 self.headers.get('X-Nano-Mode') in ('fast', 'vision'))
+        return local or self.headers.get('X-M5-Cancel-Stream') == '1'
+
     def proxy(self,path,obj,mode,sources=None):
         started=False
         try:
@@ -244,14 +253,8 @@ class Handler(http.server.BaseHTTPRequestHandler):
                     if raw is not None and len(raw)>MAX_BODY:
                         return self.error(413,'첨부를 포함한 전체 요청이 100 MiB를 초과합니다.')
                     conn.request('POST' if raw else 'GET',path,body=raw,headers=headers)
-                    if path=='/v1/chat/completions' and obj and obj.get('stream') is True and conn.sock is not None:
-                        # Never infer a cancellation from a generic HTTP half-close.
-                        ui=(len(raw)>4096 and self.headers.get('X-Nano-Local')=='1' and
-                            self.headers.get('X-Nano-Mode') in ('fast','vision'))
-                        code=(actual=='fast' and getattr(self,'terminal',False) and
-                              getattr(self.server.engine,'role','normal')=='normal' and
-                              self.headers.get('X-M5-Cancel-Stream')=='1')
-                        if ui or code:watch=StreamWatch(self.connection,conn.sock)
+                    if conn.sock is not None and self.watch_stream(path, obj):
+                        watch=StreamWatch(self.connection,conn.sock)
                     resp=conn.getresponse()
                     typ=resp.getheader('content-type','application/json')
                     if 'text/event-stream' not in typ:
