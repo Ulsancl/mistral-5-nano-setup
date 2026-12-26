@@ -4,6 +4,8 @@ param(
     [string]$LocalAppDataRoot = $env:LOCALAPPDATA,
     [string]$CodexIoRoot = (Join-Path $env:USERPROFILE "Tools\codex-io\v1.0.0"),
     [switch]$RegisterChromeIo,
+    [switch]$PlanOnly,
+    [switch]$PlanJson,
     [switch]$SkipShortcuts,
     [switch]$KeepChunks
 )
@@ -219,6 +221,21 @@ $fastDir = Join-Path $ModelsRoot 'Mistral-5-Nano-Fast'
 $m95Dir  = Join-Path $ModelsRoot 'Mistral-5-Nano-95B-Uncensored'
 $atomicDir = Join-Path $LocalAppDataRoot 'AtomicChat-Qwen4'
 
+$manifestPath = Join-Path $PSScriptRoot 'release-manifest.json'
+$tempDl = Join-Path $fastDir 'logs\download-cache'
+$targetRoots = @{
+    'models_root' = $ModelsRoot
+    'fast'        = $fastDir
+    'm95'         = $m95Dir
+    'atomic'      = $atomicDir
+    'codex_io'    = $CodexIoRoot
+}
+if ($PlanOnly -or $PlanJson) {
+    & (Join-Path $PSScriptRoot 'plan\Measure-Download.ps1') -ManifestPath $manifestPath `
+        -TargetRoots $targetRoots -TempDownloadDir $tempDl -AsJson:$PlanJson
+    return
+}
+
 Write-Step "미스트랄 5 나노 (95B A7B Uncensored) · 제어센터 · M5 Code v2 하네스 설치 시작"
 Write-Host "  설치 루트     : $ModelsRoot"
 Write-Host "  작업실/제어센터: $fastDir"
@@ -237,15 +254,7 @@ Copy-Item -Path (Join-Path $PSScriptRoot 'launchers\*') -Destination $ModelsRoot
 Copy-Item -Path (Join-Path $PSScriptRoot 'Mistral-5-Nano-Fast\*') -Destination $fastDir -Recurse -Force
 Copy-Item -Path (Join-Path $PSScriptRoot 'Mistral-5-Nano-95B-Uncensored\*') -Destination $m95Dir -Recurse -Force
 
-$manifestPath = Join-Path $PSScriptRoot 'release-manifest.json'
-$tempDl = Join-Path $fastDir 'logs\download-cache'
-Install-ReleaseItems -ManifestPath $manifestPath -TargetRoots @{
-    'models_root' = $ModelsRoot
-    'fast'        = $fastDir
-    'm95'         = $m95Dir
-    'atomic'      = $atomicDir
-    'codex_io'    = $CodexIoRoot
-} -TempDownloadDir $tempDl -KeepChunks:$KeepChunks
+Install-ReleaseItems -ManifestPath $manifestPath -TargetRoots $targetRoots -TempDownloadDir $tempDl -KeepChunks:$KeepChunks
 
 if (-not $KeepChunks -and (Test-Path -LiteralPath $tempDl)) {
     Remove-Item -LiteralPath $tempDl -Recurse -Force -ErrorAction SilentlyContinue

@@ -3,3 +3,4 @@
 *.downloading
 *.merging
 logs/
+/plan-local.json
