@@ -5,7 +5,9 @@ from pathlib import Path
 
 HOME = Path(__file__).resolve().parent
 APP = HOME.parent
+# The control center launches this file under -I -S, without its script directory.
 sys.path.insert(0, str(APP))
+sys.path.insert(0, str(HOME))
 import web
 from m5_admission import GenerationQueue, ClientGone
 from runtime import Engine
