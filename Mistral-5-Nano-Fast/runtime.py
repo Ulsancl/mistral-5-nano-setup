@@ -117,7 +117,7 @@ class Engine:
         with self.cv:
             alive=self.proc is not None and self.proc.poll() is None
             return dict(service='nano-workbench-1',mode=self.mode,ready=bool(alive and self.ready),active=self.active,
-                context=self.context,generation=self.generation,model=ALIAS,effort='max',
+                context=self.context,context_length=self.context,generation=self.generation,model=ALIAS,effort='max',
                 configuredSlots=self.slots,configuredCache=self.cache_mib,plus=self.plus,
                 slots=self.slots if self.mode=='fast' else 1,cache=self.cache_mib,
                 started=self.started,loadSeconds=round(self.load_time,1),error=self.error,
